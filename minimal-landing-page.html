@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Statement</title>
+  <meta name="description" content="A minimal, editorial personal statement page crafted in warm alabaster and charcoal." />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --paper-base: #f5f1ea;
+      --paper-light: #fbf9f5;
+      --paper-edge: #eae3d8;
+      --ink: #1e1c19;
+      --ink-secondary: #5a544c;
+      --ink-muted: #787066;
+      --accent: #7a5c43;
+      --rule: rgba(30, 28, 25, 0.12);
+      --rule-strong: rgba(30, 28, 25, 0.28);
+      --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, "URW Palladio L", Georgia, serif;
+      --font-sans: "Avenir Next", "Optima", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--paper-base);
+      color: var(--ink);
+      font-family: var(--font-serif);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Warm alabaster radial light field */
+    .paper-canvas {
+      position: relative;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 90% 70% at 50% 38%, var(--paper-light) 0%, var(--paper-base) 58%, var(--paper-edge) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-x: hidden;
+    }
+
+    /* Whisper-subtle tactile paper grain */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.038;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 220px 220px;
+    }
+
+    .content-layer {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding-left: clamp(24px, 6vw, 72px);
+      padding-right: clamp(24px, 6vw, 72px);
+    }
+
+    .sans-meta {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    .statement-body {
+      font-family: var(--font-serif);
+      font-size: clamp(1.42rem, 2.55vw, 2.05rem);
+      font-weight: 400;
+      line-height: 1.56;
+      letter-spacing: -0.014em;
+      color: var(--ink);
+      text-wrap: pretty;
+      hanging-punctuation: first allow-end;
+      max-width: 31em;
+    }
+
+    .statement-body em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    /* Editorial hairline underline animation */
+    .ink-link {
+      position: relative;
+      display: inline-block;
+      color: var(--ink);
+      text-decoration: none;
+      padding-bottom: 2px;
+      transition: color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      background: none;
+      border: none;
+      font: inherit;
+    }
+
+    .ink-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--rule-strong);
+      transform-origin: right center;
+      transition: background-color 0.3s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ink-link:hover {
+      color: var(--accent);
+    }
+
+    .ink-link:hover::after {
+      background-color: var(--accent);
+    }
+
+    .ink-link-quiet {
+      color: var(--ink-muted);
+      transition: color 0.28s ease;
+      background: none;
+      border: none;
+      padding: 2px 0;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .ink-link-quiet::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: currentColor;
+      transform: scaleX(0);
+      transform-origin: left center;
+      opacity: 0.45;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ink-link-quiet:hover {
+      color: var(--ink);
+    }
+
+    .ink-link-quiet:hover::after {
+      transform: scaleX(1);
+    }
+
+    .ink-link:focus-visible,
+    .ink-link-quiet:focus-visible,
+    [contenteditable="true"]:focus-visible {
+      outline: 1px solid var(--accent);
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+
+    /* Hairline accent rule */
+    .eyebrow-rule {
+      width: 40px;
+      height: 1px;
+      background-color: var(--ink-muted);
+      opacity: 0.55;
+      transform-origin: left center;
+    }
+
+    .footer-rule {
+      border-top: 1px solid var(--rule);
+    }
+
+    /* Subtle editing state */
+    .is-editing [data-editable] {
+      border-bottom: 1px dashed rgba(122, 92, 67, 0.45);
+      border-radius: 2px;
+      padding-left: 2px;
+      padding-right: 2px;
+      margin-left: -2px;
+      margin-right: -2px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+      cursor: text;
+    }
+
+    .is-editing [data-editable]:hover {
+      background-color: rgba(122, 92, 67, 0.05);
+    }
+
+    .is-editing [data-editable]:focus {
+      background-color: rgba(255, 255, 255, 0.45);
+      border-bottom-color: var(--accent);
+      outline: none;
+    }
+
+    /* Gentle staggered entrance choreography */
+    @keyframes riseFade {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes drawLine {
+      from {
+        transform: scaleX(0);
+        opacity: 0;
+      }
+      to {
+        transform: scaleX(1);
+        opacity: 0.55;
+      }
+    }
+
+    @keyframes subtleFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .anim-header {
+      animation: subtleFade 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+    }
+
+    .anim-rule {
+      animation: drawLine 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+    }
+
+    .anim-statement {
+      animation: riseFade 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+    }
+
+    .anim-meta {
+      animation: riseFade 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.48s both;
+    }
+
+    .anim-footer {
+      animation: subtleFade 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.62s both;
+    }
+
+    /* Minimal toast confirmation */
+    .toast {
+      position: fixed;
+      bottom: 74px;
+      left: 50%;
+      transform: translateX(-50%) translateY(8px);
+      background-color: var(--ink);
+      color: var(--paper-light);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      padding: 8px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 20;
+      white-space: nowrap;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Editing toolbar pill */
+    .edit-badge {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .is-editing .edit-badge {
+      display: inline-flex;
+    }
+
+    .edit-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    /* Selection tint matches palette */
+    ::selection {
+      background-color: rgba(122, 92, 67, 0.18);
+      color: var(--ink);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-header,
+      .anim-rule,
+      .anim-statement,
+      .anim-meta,
+      .anim-footer {
+        animation: none;
+      }
+      .ink-link,
+      .ink-link::after,
+      .ink-link-quiet,
+      .ink-link-quiet::after,
+      .toast {
+        transition: none;
+      }
+    }
+
+    /* Mobile optical rhythm */
+    @media (max-width: 640px) {
+      .statement-body {
+        font-size: 1.32rem;
+        line-height: 1.6;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="pageRoot" class="paper-canvas">
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <!-- Minimal Header -->
+    <header class="content-layer pt-8 sm:pt-12 pb-6 anim-header">
+      <div class="flex items-center justify-between gap-4">
+        <a href="#top" id="brandLink" class="inline-flex items-center gap-3 text-inherit no-underline group" aria-label="Home">
+          <!-- Quiet geometric monogram emblem -->
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0 opacity-85 transition-transform duration-500 ease-out group-hover:rotate-45">
+            <rect x="10" y="1.75" width="11.67" height="11.67" transform="rotate(45 10 1.75)" stroke="#1e1c19" stroke-width="1"/>
+            <circle cx="10" cy="10" r="1.35" fill="#7a5c43"/>
+          </svg>
+          <span id="brandName" data-editable class="sans-meta text-[#1e1c19]">Your Name</span>
+        </a>
+
+        <div class="flex items-center gap-5">
+          <span class="edit-badge" aria-live="polite">
+            <span class="edit-dot" aria-hidden="true"></span>
+            Editing
+          </span>
+          <span id="headerDate" data-editable class="sans-meta tabular-nums">MMXXVI</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Editorial Centerpiece -->
+    <main id="top" class="content-layer flex-1 flex items-center py-12 sm:py-16 md:py-20">
+      <section class="w-full" style="padding-bottom: clamp(16px, 5vh, 52px);" aria-label="Personal Statement">
+        <div class="flex items-center gap-4 mb-9 sm:mb-11">
+          <div class="eyebrow-rule anim-rule" aria-hidden="true"></div>
+          <span id="eyebrowText" data-editable class="sans-meta">Note</span>
+        </div>
+
+        <h1 id="statementText" data-editable class="statement-body m-0">
+          I believe in quiet work that outlasts the moment it was made. Most of what I do begins with subtraction—clearing away noise until the idea stands on its own, simple and unmistakable. I care deeply about proportion, language, and the <em>small details</em> that make something feel considered.
+        </h1>
+
+        <div class="mt-10 sm:mt-12 flex flex-wrap items-center gap-x-8 gap-y-4 anim-meta">
+          <p class="m-0 text-[16px] sm:text-[17px] italic text-[#5a544c] tracking-[0.005em]">
+            <span aria-hidden="true" class="mr-2 not-italic text-[#787066]">&mdash;</span><span id="signatureText" data-editable>Your Name</span>
+          </p>
+
+          <span id="emailAction" role="button" tabindex="0" class="ink-link text-[15px] sm:text-[16px] tracking-[0.005em]" title="Click to copy email address">
+            <span id="emailText" data-editable>hello@yourdomain.com</span>
+          </span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Restrained Footer -->
+    <footer class="content-layer pb-8 sm:pb-11 anim-footer">
+      <div class="footer-rule pt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <p id="footerLocation" data-editable class="m-0 sans-meta">
+          Independent &middot; 2026
+        </p>
+
+        <nav class="flex items-center gap-6" aria-label="Page actions">
+          <button id="editToggleBtn" type="button" class="ink-link-quiet sans-meta">
+            Edit text
+          </button>
+          <button id="resetBtn" type="button" class="ink-link-quiet sans-meta hidden">
+            Reset
+          </button>
+          <button id="copyEmailFooterBtn" type="button" class="ink-link-quiet sans-meta">
+            Copy email
+          </button>
+        </nav>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'minimal_statement_content_v1';
+      const pageRoot = document.getElementById('pageRoot');
+      const editToggleBtn = document.getElementById('editToggleBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const emailAction = document.getElementById('emailAction');
+      const copyEmailFooterBtn = document.getElementById('copyEmailFooterBtn');
+      const toastEl = document.getElementById('toast');
+
+      const editableIds = [
+        'brandName',
+        'headerDate',
+        'eyebrowText',
+        'statementText',
+        'signatureText',
+        'emailText',
+        'footerLocation'
+      ];
+
+      const defaults = {};
+      editableIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) defaults[id] = el.innerHTML;
+      });
+
+      let isEditing = false;
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('visible');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('visible');
+        }, 2200);
+      }
+
+      function loadSaved() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          editableIds.forEach((id) => {
+            const el = document.getElementById(id);
+            if (el && typeof saved[id] === 'string' && saved[id].trim().length > 0) {
+              el.innerHTML = saved[id];
+            }
+          });
+        } catch (_) {
+          // Ignore storage errors inside restricted frames
+        }
+      }
+
+      function saveCurrent() {
+        try {
+          const payload = {};
+          editableIds.forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) payload[id] = el.innerHTML;
+          });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (_) {
+          // Ignore storage errors
+        }
+      }
+
+      function setEditing(nextState) {
+        isEditing = nextState;
+        pageRoot.classList.toggle('is-editing', isEditing);
+        editToggleBtn.textContent = isEditing ? 'Done' : 'Edit text';
+        resetBtn.classList.toggle('hidden', !isEditing);
+
+        editableIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.setAttribute('contenteditable', isEditing ? 'true' : 'false');
+          el.setAttribute('spellcheck', isEditing ? 'true' : 'false');
+        });
+
+        if (isEditing) {
+          emailAction.removeAttribute('role');
+          emailAction.removeAttribute('tabindex');
+          const statement = document.getElementById('statementText');
+          if (statement) statement.focus();
+          showToast('Click any highlighted text to edit');
+        } else {
+          emailAction.setAttribute('role', 'button');
+          emailAction.setAttribute('tabindex', '0');
+          saveCurrent();
+          showToast('Changes saved locally');
+        }
+      }
+
+      function copyEmail() {
+        if (isEditing) return;
+        const emailTextEl = document.getElementById('emailText');
+        const value = (emailTextEl ? emailTextEl.textContent : '').trim();
+        if (!value) return;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(value)
+            .then(() => showToast('Copied ' + value))
+            .catch(() => fallbackCopy(value));
+        } else {
+          fallbackCopy(value);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copied ' + text);
+        } catch (_) {
+          showToast(text);
+        }
+        document.body.removeChild(temp);
+      }
+
+      editToggleBtn.addEventListener('click', () => setEditing(!isEditing));
+
+      resetBtn.addEventListener('click', () => {
+        editableIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = defaults[id];
+        });
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (_) {}
+        showToast('Restored default copy');
+      });
+
+      emailAction.addEventListener('click', (e) => {
+        if (isEditing) {
+          e.preventDefault();
+          return;
+        }
+        copyEmail();
+      });
+
+      emailAction.addEventListener('keydown', (e) => {
+        if (isEditing) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          copyEmail();
+        }
+      });
+
+      copyEmailFooterBtn.addEventListener('click', copyEmail);
+
+      // Save automatically as user types in edit mode
+      editableIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', () => {
+          if (isEditing) saveCurrent();
+        });
+        // Prevent accidental newlines in single-line metadata fields
+        if (id !== 'statementText') {
+          el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              el.blur();
+            }
+          });
+        }
+      });
+
+      // Keep brand link from jumping while editing
+      document.getElementById('brandLink').addEventListener('click', (e) => {
+        if (isEditing) e.preventDefault();
+      });
+
+      loadSaved();
+    })();
+  </script>
+</body>
+</html>
