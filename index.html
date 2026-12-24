@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notes on Cinema &amp; Performance — Thomas Mercer</title>
+  <meta name="description" content="A personal note on stillness, presence, and working on both sides of the camera, by film actor and filmmaker Thomas Mercer.">
+  <meta name="theme-color" content="#F2EEE7">
+  <link rel="canonical" href="https://example.com/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F7F5F0'/%3E%3Crect x='7' y='7' width='18' height='18' fill='none' stroke='%231A1918' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%231A1918'/%3E%3C/svg%3E">
+
+  <!-- Open Graph (replace example.com URLs and og-still.jpg before deploying) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Thomas Mercer — Cinema &amp; Performance">
+  <meta property="og:title" content="What the Lens Sees When You Stop Performing">
+  <meta property="og:description" content="A personal note on stillness, presence, and working on both sides of the camera, by film actor and filmmaker Thomas Mercer.">
+  <meta property="og:url" content="https://example.com/">
+  <meta property="og:image" content="https://example.com/og-still.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Black-and-white 35mm still framed from behind a cinema camera rig looking toward Thomas Mercer on a dimly lit soundstage.">
+  <meta property="article:author" content="Thomas Mercer">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What the Lens Sees When You Stop Performing">
+  <meta name="twitter:description" content="A personal note on stillness, presence, and working on both sides of the camera, by film actor and filmmaker Thomas Mercer.">
+  <meta name="twitter:image" content="https://example.com/og-still.jpg">
+  <meta name="twitter:image:alt" content="Black-and-white 35mm still framed from behind a cinema camera rig looking toward Thomas Mercer on a dimly lit soundstage.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Only weights actually used: Cormorant Garamond 400, 500, italic 400; Inter 400, 500 -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #F2EEE7;
+      --ink-primary: #1A1918;
+      --ink-muted: #5C5852;
+      --ink-placeholder: #59544D; /* 6.48:1 worst-case over frosted glass */
+      --hairline: rgba(26, 25, 24, 0.12);
+      --hairline-control: #857F75; /* >= 3.3:1 on frosted modal glass (WCAG 1.4.11) */
+      --ink-error: #7A3B32;
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-border-soft: rgba(255, 255, 255, 0.65);
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      position: relative;
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-serif);
+      font-size: clamp(1.22rem, 1.15rem + 0.32vw, 1.35rem);
+      line-height: 1.72;
+      overflow-x: hidden;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    ::selection {
+      background-color: rgba(26, 25, 24, 0.13);
+      color: var(--ink-primary);
+    }
+
+    /* Ambient studio daylight washes behind the glass panes */
+    .ambient-field {
+      position: fixed;
+      inset: -12%;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 52% 48% at 22% 18%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 70%),
+        radial-gradient(ellipse 58% 54% at 84% 34%, rgba(221, 211, 195, 0.82) 0%, rgba(221, 211, 195, 0) 72%),
+        radial-gradient(ellipse 55% 50% at 18% 84%, rgba(206, 211, 216, 0.62) 0%, rgba(206, 211, 216, 0) 72%),
+        radial-gradient(ellipse 46% 42% at 72% 86%, rgba(232, 223, 210, 0.72) 0%, rgba(232, 223, 210, 0) 70%),
+        linear-gradient(145deg, #F6F3ED 0%, #EFEAE0 52%, #E9E5DE 100%);
+      animation: ambientDrift 28s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    @keyframes ambientDrift {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-1.6%, 1.2%, 0) scale(1.035); }
+    }
+
+    /* Static 1.5 KB PNG grain tile — zero runtime SVG feTurbulence repaint on scroll */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAQAAAAAYLlVAAAF90lEQVR42n1ZS5YjSQhjoQULHaHuf84plzNBUkTPq9duOz/xAQRCUT/8qd+/7+f7jb9//ft//2Cuf359r33v87mLvyvfN/Xp+rv3vvne7+fqd5Tfz/erL6KeofUKZ+LPO/v5eQ6yaF4XwFkCbKF89/XdT8sriKnf1eN5cm1RMTWef+9id5N8ZhOL1hilzNhrUjff9zU8u+IzMJ7vCKep22qWZPP4RJzhMQNxfsPckC7q2fl+votvcQr8uTUYHi8ygqnDwF8HtFhqTYwx+btvPJs6bfA4SUPFB+5wy/c+bUkZdDyWtJGAK1ZY4mEapEp8fkYJZ4KehWnka2SU2AeGjvq4gDH8Fw80C7T5mWKtzAL9OFEjZbdD+/63IN3rF6GvyXz4d0paQPYEZg0u1IbpwHrefAGMzwJgwQGxwi7MgwlPFGAsAjF8DzoQy9DNzLJfwPUMAgk2SIBidtjiS006ECS02WzBXAbTUhi+A/URZr5+jNMg0GxLMj0uwTy1T2zufBJR20O5s90XxzI9cdBH/ehn4rrF/IwwG3o92DMZxfC7S4pRS6YOVAuSaOjwdFQOwzbTUYZtSZ7uPZhRy8bATNbzdktstFbfOjy3UDnrYYk9aJU9ixknVCFv9wT2xJCunVOaF4At1oDEMszkmOXhyJuQcg9J9M87uvelCprlnRlB0mxZYirjO21FxxN8z0b6k4jKTFNSOjBB9MJp03ZLkupY1j5DC+LNF4sCKh1bFoOLX0tc0RY5GEu0IAc2aps1BNwl5ANGnxQLywRhjEkpKoU31jVAaST1saHnbAhtoOxoIanEFGG9Dv4Hg/TJk/G1wFLsHgc4v9PsuDv3JSMIfSblimxjnPBfNUvJKCX9dLiLVhm2WCOMrjlioqYkxfouaDUBUlZgSdezJA28bWyRUnMGfbfwWB/11LmO1FsHwWYwC14SOQXA4wJKEkLkK6UrDj/cCkukM0j1ZAB0IP1GM6N0diSV7YdOnuP74qUylLVmPayT39ZMQYjwUwcC1JA9w1H2W7PUstyqUbP1ssray44duGc7Ws3NF2WTU+4pAe1bZs0+jlYPtZ1oY3aU5MsgsFr7Fl91EPi/527E2cmUm7Ount6cl/ts6TczVHtrQUtrWpHLS+qYdktL0iFAZizS/Z+JGm9rdlM3yhSDG/4x4FX4tdHw7DIZRIcqJ2hlLwsvHkHpg2mzpT1ygpYG6NoF9DWpQrqDE+uMtFpBVnz3GCTAW+Ayft9CHfoYPiek8YI+khJnvHyHS2RKWD5t77BCjIOKnPTs1oi47kS7+nTH/liHHHHDeJmvPWOugMVYllRABWsZ+TiHo5VWCN/XoHKelAQf0rrDmnmhZDAm1MOBXWhbSyFEyxRi+tAXMTZTTPWt0FSwuT5fO0LqxM52PzA9TdlCLy2HFSVX+UoEChwCLk0l8S67LT3Dlvp8S0G1QxvQkHuJGg9IQrCEIC+rOncU+r/rNwGKttPVTzpUIYSehuOXMioVPEVbTgHScz1DQ8bhSRwkHKGFwLrDNqv0FqMKgPWYm1aSKBwA0R16kwKRMyruSlBveFVIbbgIk7hoAyprrS1xqS4u+D5d8o2QtMnRK9rQpEzVe+roGBiy/yYiSgLHK1LRlK1bl9CHROMHHbS60VZJS4TNshwCbc3azJglehHQkqgYJUbNiwhDdU1vjalL3J/8KH/BJvGGGwfP7oNvSFNb1qlopHsgel7AQdJvqO+fij5ID4hqOaEKLB5sCzdMPmgT9mmuY2Z6K0PJlPul5RBpjldywf+xxMkSk8gpu4aJn3zV8tVBcdigg6boAUeJXVyUo5i7Locdk9x9XS3sH5EfvFFtOQNUct6X07c9jelDM2FZz5uAQmi/BiCLf6WiySFwqO/SK28cU+rU0jEvJxRJm3FYh+Os8K6kwCgv69LxMHgR/YwjYMWQshjnD5lPdukPH2BoXK4Qe0eEo0fwjlqvOj2D0ZpSVgwrLbdQgqhhkGyRJwB9cAKKt3k52KjVCXkc1OCoD+mEDuke0VXVcVRznq/Uf3+4AhuH0wgFAAAAAElFTkSuQmCC");
+      background-repeat: repeat;
+      background-size: 64px 64px;
+      opacity: 0.72;
+    }
+
+    /* Whisper-subtle reading progress shimmer rule */
+    .reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 40;
+      pointer-events: none;
+      background-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .reading-progress-bar {
+      height: 100%;
+      width: 100%;
+      background-color: rgba(26, 25, 24, 0.34);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    /* Page Shell (single inert target when modal opens) */
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(1.5rem, 5vw, 3.75rem) clamp(1rem, 4vw, 2rem) clamp(1.5rem, 4vw, 2.75rem);
+      gap: clamp(1.25rem, 3vw, 1.85rem);
+    }
+
+    /* Primary Frosted Alabaster Glass Monograph Sheet */
+    .monograph {
+      position: relative;
+      width: 100%;
+      max-width: 720px;
+      margin: auto auto 0;
+      padding: clamp(2.5rem, 6vw, 4.75rem) clamp(1.6rem, 5.5vw, 4.25rem);
+      border-radius: 22px;
+      background: linear-gradient(
+        155deg,
+        rgba(255, 254, 251, 0.72) 0%,
+        rgba(249, 246, 240, 0.54) 52%,
+        rgba(243, 239, 232, 0.6) 100%
+      );
+      backdrop-filter: blur(24px) saturate(135%);
+      -webkit-backdrop-filter: blur(24px) saturate(135%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 30px 72px -30px rgba(26, 25, 24, 0.14),
+        0 8px 22px -12px rgba(26, 25, 24, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.94),
+        inset 0 -1px 0 rgba(26, 25, 24, 0.04);
+      overflow: hidden;
+    }
+
+    /* Subtle diagonal optical sheen across glass */
+    .monograph::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      background: linear-gradient(
+        125deg,
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(255, 255, 255, 0.06) 36%,
+        rgba(255, 255, 255, 0) 58%,
+        rgba(255, 255, 255, 0.1) 100%
+      );
+      z-index: 0;
+    }
+
+    .monograph > * {
+      position: relative;
+      z-index: 1;
+      animation: quietFade 0.9s var(--ease-editorial) both;
+    }
+
+    .monograph > *:nth-child(2) { animation-delay: 0.08s; }
+    .monograph > *:nth-child(3) { animation-delay: 0.16s; }
+    .monograph > *:nth-child(4) { animation-delay: 0.24s; }
+
+    /* Subtle entrance cadence */
+    @keyframes quietFade {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Letter Header */
+    .letter-header {
+      margin-bottom: clamp(2rem, 4.5vw, 2.75rem);
+    }
+
+    .overline-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1.25rem;
+      margin: 0 0 1.2rem;
+    }
+
+    .overline {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .folio-mark {
+      margin: 0;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+    }
+
+    .headline {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 4.6vw, 3.05rem);
+      font-weight: 500;
+      line-height: 1.13;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+      text-wrap: balance;
+    }
+
+    /* Core Reflection */
+    .letter-body p {
+      margin: 0 0 1.6em;
+      font-weight: 400;
+      font-feature-settings: "kern" 1, "liga" 1, "onum" 1;
+      text-wrap: pretty;
+    }
+
+    .letter-body p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    /* Signature */
+    .signature {
+      margin-top: clamp(2.2rem, 4.5vw, 2.85rem);
+    }
+
+    .signature-name {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.375rem, 2.3vw, 1.525rem);
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--ink-primary);
+    }
+
+    .signature-role {
+      margin: 0.35rem 0 0;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* Etched Glass Hairline Divider */
+    .divider {
+      border: 0;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(26, 25, 24, 0.14) 12%,
+        rgba(26, 25, 24, 0.14) 88%,
+        transparent 100%
+      );
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
+      margin: clamp(2.65rem, 6vw, 3.65rem) 0;
+    }
+
+    /* Invitation */
+    .invitation-heading {
+      margin: 0 0 1.15rem;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .invitation-copy {
+      margin: 0 0 clamp(1.8rem, 4vw, 2.35rem);
+      font-size: clamp(1.18rem, 1.12rem + 0.28vw, 1.29rem);
+      line-height: 1.72;
+      color: var(--ink-primary);
+      text-wrap: pretty;
+    }
+
+    /* Primary Glass Pill Button & Quiet Secondary Toggle */
+    .invitation-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.05rem 1.85rem;
+    }
+
+    .cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6em;
+      padding: 0.85rem 1.5rem;
+      border-radius: 999px;
+      border: 1px solid rgba(26, 25, 24, 0.16);
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(248, 245, 240, 0.5) 100%
+      );
+      backdrop-filter: blur(12px) saturate(130%);
+      -webkit-backdrop-filter: blur(12px) saturate(130%);
+      box-shadow:
+        0 8px 22px -12px rgba(26, 25, 24, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.94);
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+      text-decoration: none;
+      transition:
+        transform 300ms var(--ease-editorial),
+        border-color 280ms var(--ease-editorial),
+        background-color 280ms var(--ease-editorial),
+        box-shadow 300ms var(--ease-editorial);
+    }
+
+    .cta-link:hover {
+      transform: translateY(-1px);
+      border-color: rgba(26, 25, 24, 0.34);
+      background-color: rgba(255, 255, 255, 0.78);
+      box-shadow:
+        0 12px 26px -12px rgba(26, 25, 24, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    .cta-link:active {
+      transform: translateY(0);
+    }
+
+    .cta-link:focus-visible {
+      outline: 1px solid var(--ink-primary);
+      outline-offset: 4px;
+    }
+
+    .cta-arrow {
+      display: inline-block;
+      transition: transform 320ms var(--ease-editorial);
+    }
+
+    .cta-link:hover .cta-arrow {
+      transform: translateX(4px);
+    }
+
+    .outline-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45em;
+      padding: 0.45rem 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      text-decoration: underline;
+      text-decoration-color: rgba(26, 25, 24, 0.18);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 7px;
+      transition: color 260ms var(--ease-editorial), text-decoration-color 260ms var(--ease-editorial);
+    }
+
+    .outline-toggle:hover {
+      color: var(--ink-primary);
+      text-decoration-color: rgba(26, 25, 24, 0.46);
+    }
+
+    .outline-toggle:focus-visible {
+      outline: 1px solid var(--ink-primary);
+      outline-offset: 6px;
+    }
+
+    .outline-toggle-mark {
+      display: inline-block;
+      font-size: 0.92rem;
+      line-height: 1;
+      transition: transform 320ms var(--ease-editorial);
+    }
+
+    .outline-toggle[aria-expanded="true"] .outline-toggle-mark {
+      transform: rotate(45deg);
+    }
+
+    /* Smooth Expandable Glass Studio Outline Drawer */
+    .studio-outline {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      margin-top: 0;
+      transition:
+        grid-template-rows 460ms var(--ease-editorial),
+        opacity 380ms var(--ease-editorial),
+        margin-top 460ms var(--ease-editorial);
+    }
+
+    .studio-outline.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 1.85rem;
+    }
+
+    .studio-outline-inner {
+      overflow: hidden;
+      border-radius: 16px;
+    }
+
+    .tier-list {
+      list-style: none;
+      margin: 0;
+      padding: 0 1.4rem;
+      border-radius: 16px;
+      background-color: rgba(255, 255, 255, 0.36);
+      border: 1px solid var(--glass-border-soft);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .tier-item {
+      display: grid;
+      grid-template-columns: 2.5rem 1fr;
+      gap: 0.35rem 0.9rem;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid var(--hairline);
+      align-items: baseline;
+    }
+
+    .tier-item:last-child {
+      border-bottom: 0;
+    }
+
+    .tier-numeral {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--ink-muted);
+    }
+
+    .tier-content {
+      min-width: 0;
+    }
+
+    .tier-title {
+      margin: 0 0 0.2rem;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+    }
+
+    .tier-desc {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      line-height: 1.54;
+      color: var(--ink-muted);
+      text-wrap: pretty;
+    }
+
+    /* Quiet Glass Colophon Bar */
+    .colophon {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto auto;
+      animation: quietFade 0.9s var(--ease-editorial) 0.34s both;
+    }
+
+    .colophon-inner {
+      padding: 0.9rem 1.55rem;
+      border-radius: 999px;
+      background-color: rgba(255, 254, 251, 0.44);
+      backdrop-filter: blur(18px) saturate(130%);
+      -webkit-backdrop-filter: blur(18px) saturate(130%);
+      border: 1px solid var(--glass-border-soft);
+      box-shadow:
+        0 12px 30px -18px rgba(26, 25, 24, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.4rem 1.25rem;
+    }
+
+    .colophon-text {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* Modal Optical Glass Backdrop & Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1rem, 4vw, 2rem);
+      background-color: rgba(34, 31, 28, 0.28);
+      backdrop-filter: blur(14px) saturate(110%);
+      -webkit-backdrop-filter: blur(14px) saturate(110%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity 340ms var(--ease-editorial),
+        visibility 340ms var(--ease-editorial);
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .modal-sheet {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      max-height: calc(100vh - 2rem);
+      max-height: calc(100dvh - 2rem);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(26, 25, 24, 0.18) transparent;
+      border-radius: 22px;
+      background: linear-gradient(
+        160deg,
+        rgba(255, 254, 251, 0.84) 0%,
+        rgba(247, 244, 238, 0.76) 100%
+      );
+      backdrop-filter: blur(30px) saturate(145%);
+      -webkit-backdrop-filter: blur(30px) saturate(145%);
+      border: 1px solid rgba(255, 255, 255, 0.86);
+      box-shadow:
+        0 38px 92px -24px rgba(26, 25, 24, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96),
+        inset 0 -1px 0 rgba(26, 25, 24, 0.05);
+      padding: clamp(1.75rem, 3.8vw, 2.3rem) clamp(1.4rem, 4.5vw, 2.5rem);
+      opacity: 0;
+      transform: translateY(14px) scale(0.988);
+      transition:
+        opacity 360ms var(--ease-editorial),
+        transform 380ms var(--ease-editorial);
+    }
+
+    .modal-backdrop.is-open .modal-sheet {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.15rem;
+      right: 1.15rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(26, 25, 24, 0.09);
+      background-color: rgba(255, 255, 255, 0.44);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      color: var(--ink-muted);
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 1.25rem;
+      font-weight: 400;
+      line-height: 1;
+      transition: color 220ms ease, background-color 220ms ease, border-color 220ms ease;
+    }
+
+    .modal-close:hover {
+      color: var(--ink-primary);
+      background-color: rgba(255, 255, 255, 0.72);
+      border-color: rgba(26, 25, 24, 0.2);
+    }
+
+    .modal-close:focus-visible {
+      outline: 1px solid var(--ink-primary);
+      outline-offset: 2px;
+    }
+
+    /* Modal State Views */
+    .modal-view {
+      transition: opacity 280ms var(--ease-editorial), transform 280ms var(--ease-editorial);
+    }
+
+    .modal-view.is-hidden {
+      display: none;
+    }
+
+    .modal-view.is-fading-out {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+
+    .modal-title {
+      margin: 0 0 0.45rem;
+      padding-right: 2.5rem;
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 3.3vw, 2rem);
+      font-weight: 500;
+      line-height: 1.18;
+      color: var(--ink-primary);
+    }
+
+    .modal-subtext {
+      margin: 0 0 1.05rem;
+      font-family: var(--font-serif);
+      font-size: 1.14rem;
+      line-height: 1.48;
+      color: var(--ink-muted);
+      text-wrap: pretty;
+    }
+
+    .modal-divider {
+      border: 0;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(26, 25, 24, 0.14) 10%,
+        rgba(26, 25, 24, 0.14) 90%,
+        transparent 100%
+      );
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+      margin: 0 0 1.15rem;
+    }
+
+    /* Minimal KYC Form */
+    .kyc-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.05rem 1.35rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-width: 0;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .field-optional {
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: none;
+      color: var(--ink-placeholder);
+    }
+
+    .field-control {
+      width: 100%;
+      padding: 0.42rem 0 0.5rem;
+      border: 0;
+      border-bottom: 1px solid var(--hairline-control);
+      border-radius: 0;
+      background-color: transparent;
+      font-family: var(--font-sans);
+      font-size: 1rem; /* 16px prevents iOS Safari auto-zoom */
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--ink-primary);
+      transition: border-color 240ms ease, box-shadow 240ms ease;
+    }
+
+    input.field-control {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    select.field-control {
+      -webkit-appearance: none;
+      appearance: none;
+      padding-right: 1.75rem;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%235C5852' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.15rem center;
+      background-size: 11px 7px;
+    }
+
+    .field-control::placeholder {
+      color: var(--ink-placeholder);
+      opacity: 1;
+    }
+
+    .field-control:focus,
+    .field-control:focus-visible {
+      outline: none;
+      border-bottom-color: var(--ink-primary);
+      box-shadow: 0 1px 0 0 var(--ink-primary);
+    }
+
+    select.field-control.is-placeholder {
+      color: var(--ink-placeholder);
+    }
+
+    select.field-control option {
+      color: var(--ink-primary);
+      background-color: #F7F5F0;
+    }
+
+    .field-control.is-invalid {
+      border-bottom-color: var(--ink-error);
+    }
+
+    .field-error {
+      min-height: 0;
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      line-height: 1.4;
+      color: var(--ink-error);
+    }
+
+    .field-error:empty {
+      display: none;
+    }
+
+    .submit-row {
+      margin-top: 0.4rem;
+    }
+
+    /* Smoked Obsidian Glass Submit Button */
+    .submit-btn {
+      width: 100%;
+      padding: 0.9rem 1.5rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: linear-gradient(
+        180deg,
+        rgba(34, 32, 30, 0.9) 0%,
+        rgba(22, 21, 19, 0.94) 100%
+      );
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow:
+        0 12px 28px -12px rgba(26, 25, 24, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      color: #F7F5F0;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition:
+        background-color 260ms var(--ease-editorial),
+        color 260ms var(--ease-editorial),
+        border-color 260ms var(--ease-editorial),
+        transform 260ms var(--ease-editorial);
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.65);
+      border-color: rgba(26, 25, 24, 0.32);
+      color: var(--ink-primary);
+      box-shadow:
+        0 12px 26px -12px rgba(26, 25, 24, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.68;
+      cursor: wait;
+    }
+
+    .submit-btn:focus-visible {
+      outline: 1px solid var(--ink-primary);
+      outline-offset: 4px;
+    }
+
+    .privacy-note {
+      margin: 0.65rem 0 0;
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.02em;
+      color: var(--ink-muted);
+    }
+
+    .form-status-error {
+      margin: 0.85rem 0 0;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--ink-error);
+    }
+
+    .form-status-error:empty {
+      display: none;
+    }
+
+    /* Confirmation View */
+    .confirm-overline {
+      margin: 0 0 0.85rem;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .confirm-copy {
+      margin: 0 0 1.4rem;
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      line-height: 1.62;
+      color: var(--ink-primary);
+      text-wrap: pretty;
+    }
+
+    .note-excerpt {
+      margin: 1.5rem 0;
+      padding: 1rem 1.25rem;
+      border-radius: 12px;
+      background-color: rgba(255, 255, 255, 0.44);
+      border: 1px solid var(--glass-border-soft);
+      border-left: 2px solid rgba(26, 25, 24, 0.3);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .note-excerpt-label {
+      margin: 0 0 0.35rem;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .note-excerpt-quote {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.18rem;
+      line-height: 1.55;
+      color: var(--ink-primary);
+    }
+
+    .confirm-meta {
+      margin: 0 0 1.75rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--hairline);
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .confirm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 1.5rem;
+    }
+
+    /* Fallback for browsers without backdrop-filter support */
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .monograph,
+      .modal-sheet,
+      .colophon-inner,
+      .cta-link,
+      .tier-list {
+        background: rgba(250, 248, 244, 0.94);
+      }
+      .modal-backdrop {
+        background-color: rgba(26, 25, 24, 0.56);
+      }
+    }
+
+    /* Mobile optical adjustments */
+    @media (max-width: 600px) {
+      .monograph {
+        border-radius: 18px;
+      }
+      .modal-sheet {
+        border-radius: 18px;
+      }
+      .colophon-inner {
+        border-radius: 16px;
+        padding: 0.95rem 1.25rem;
+      }
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Accessibility: Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .ambient-field,
+      .monograph > *,
+      .colophon,
+      .modal-backdrop,
+      .modal-sheet,
+      .modal-view,
+      .studio-outline,
+      .outline-toggle-mark,
+      .cta-link,
+      .cta-arrow,
+      .submit-btn {
+        animation: none !important;
+        transition: none !important;
+      }
+      .reading-progress {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-field" aria-hidden="true"></div>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <div class="reading-progress" aria-hidden="true">
+    <div class="reading-progress-bar" id="progressBar"></div>
+  </div>
+
+  <div class="page-shell" id="pageShell">
+    <main class="monograph">
+      <header class="letter-header">
+        <div class="overline-row">
+          <p class="overline">Notes on Cinema &amp; Performance</p>
+          <p class="folio-mark">No. 01</p>
+        </div>
+        <h1 class="headline">What the Lens Sees When You Stop Performing</h1>
+      </header>
+
+      <article class="letter-body" aria-label="A letter on cinema and performance">
+        <p>
+          Across more than a decade working on both sides of the camera—standing on the mark beneath hot tungsten and sitting still behind the monitor in the dark—I have learned that the lens is rarely fooled by effort. On stage, you reach outward so the back row can feel you. On a film set, the camera leans in close enough to catch the half-second before a thought even becomes a word. What looks like commitment in a rehearsal room often reads as armor on screen; what feels almost dangerously small in the body frequently arrives on film as undeniable truth.
+        </p>
+        <p>
+          Cinema rewards presence over projection. Freedom arrives the moment an actor stops treating the camera as an observer to impress and begins treating it as a patient scene partner listening from across the table. When you understand what the frame is actually asking for—emotionally and technically—the urge to manufacture a performance falls away. What remains is stillness, availability, and the quiet courage to let a moment happen to you.
+        </p>
+
+        <div class="signature">
+          <p class="signature-name">Thomas Mercer</p>
+          <p class="signature-role">Film Actor &amp; Filmmaker | 10+ Years in Cinema</p>
+        </div>
+      </article>
+
+      <hr class="divider">
+
+      <section class="invitation" aria-labelledby="invitation-heading">
+        <h2 id="invitation-heading" class="invitation-heading">For Those Who Take the Work Seriously</h2>
+        <p class="invitation-copy">
+          From time to time, I share private working notes, scene dissections written from both sides of the lens, and private invitations to small, three-tiered studio sessions—moving deliberately from foundational script observation to intensive camera lab work and closed-set scene practice. Nothing here is broadcast publicly.
+        </p>
+
+        <div class="invitation-actions">
+          <button
+            type="button"
+            class="cta-link"
+            id="openRoomBtn"
+            aria-haspopup="dialog"
+            aria-controls="kycModal"
+          >
+            <span id="openRoomLabel">Step Inside the Room</span>
+            <span class="cta-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button
+            type="button"
+            class="outline-toggle"
+            id="outlineToggleBtn"
+            aria-expanded="false"
+            aria-controls="studioOutline"
+          >
+            <span>Read the studio outline</span>
+            <span class="outline-toggle-mark" aria-hidden="true">+</span>
+          </button>
+        </div>
+
+        <div class="studio-outline" id="studioOutline" aria-hidden="true">
+          <div class="studio-outline-inner">
+            <ol class="tier-list">
+              <li class="tier-item">
+                <span class="tier-numeral" aria-hidden="true">I.</span>
+                <div class="tier-content">
+                  <p class="tier-title">Script Observation</p>
+                  <p class="tier-desc">Reading a scene for behavior, subtext, and what the frame does not need to explain.</p>
+                </div>
+              </li>
+              <li class="tier-item">
+                <span class="tier-numeral" aria-hidden="true">II.</span>
+                <div class="tier-content">
+                  <p class="tier-title">Camera Lab</p>
+                  <p class="tier-desc">Close-up listening, lens distance, and calibrating internal truth to the cut.</p>
+                </div>
+              </li>
+              <li class="tier-item">
+                <span class="tier-numeral" aria-hidden="true">III.</span>
+                <div class="tier-content">
+                  <p class="tier-title">Closed-Set Practice</p>
+                  <p class="tier-desc">Intimate scene work photographed on a small stage and reviewed together without haste.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="colophon" aria-label="Colophon">
+      <div class="colophon-inner">
+        <p class="colophon-text">&copy; 2026 Thomas Mercer</p>
+        <p class="colophon-text">Selected credits on request</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Step 2: Frosted Glass KYC Modal -->
+  <div
+    class="modal-backdrop"
+    id="kycModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    aria-describedby="modalSubtext"
+    aria-hidden="true"
+  >
+    <div class="modal-sheet" tabindex="-1">
+      <button
+        type="button"
+        class="modal-close"
+        id="closeModalBtn"
+        aria-label="Close dialog"
+      >&times;</button>
+
+      <!-- Form State -->
+      <div class="modal-view" id="formView">
+        <h2 class="modal-title" id="modalTitle">A Brief Introduction</h2>
+        <p class="modal-subtext" id="modalSubtext">
+          To keep the room focused and personal, share a few lines about where you are in your work before entering.
+        </p>
+        <hr class="modal-divider">
+
+        <form class="kyc-form" id="kycForm" novalidate>
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="fullName">Full Name</label>
+              <input
+                class="field-control"
+                type="text"
+                id="fullName"
+                name="fullName"
+                maxlength="120"
+                autocomplete="name"
+                enterkeyhint="next"
+                placeholder="Your full name"
+                required
+              >
+              <p class="field-error" id="fullNameError" aria-live="polite"></p>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="cityBase">City / Base</label>
+              <input
+                class="field-control"
+                type="text"
+                id="cityBase"
+                name="cityBase"
+                maxlength="100"
+                autocomplete="address-level2"
+                enterkeyhint="next"
+                placeholder="Where you work from"
+                required
+              >
+              <p class="field-error" id="cityBaseError" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="emailAddress">Email Address</label>
+            <input
+              class="field-control"
+              type="email"
+              id="emailAddress"
+              name="emailAddress"
+              maxlength="160"
+              inputmode="email"
+              autocomplete="email"
+              enterkeyhint="next"
+              placeholder="you@example.com"
+              required
+            >
+            <p class="field-error" id="emailAddressError" aria-live="polite"></p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="journeyStage">Where are you currently in your journey?</label>
+            <select
+              class="field-control is-placeholder"
+              id="journeyStage"
+              name="journeyStage"
+              required
+            >
+              <option value="" disabled selected>Select what best describes your work</option>
+              <option value="Theatre-trained moving toward film">Theatre-trained moving toward film</option>
+              <option value="Working screen actor deepening craft">Working screen actor deepening craft</option>
+              <option value="Dedicated student building foundations">Dedicated student building foundations</option>
+              <option value="Actor exploring behind-the-camera perspective">Actor exploring behind-the-camera perspective</option>
+            </select>
+            <p class="field-error" id="journeyStageError" aria-live="polite"></p>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="favoriteScene">
+              <span>A film or scene you return to</span>
+              <span class="field-optional">Optional</span>
+            </label>
+            <input
+              class="field-control"
+              type="text"
+              id="favoriteScene"
+              name="favoriteScene"
+              maxlength="160"
+              enterkeyhint="done"
+              placeholder="Title, director, or a single moment"
+            >
+          </div>
+
+          <!-- Honeypot field for basic bot filtering -->
+          <div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none;">
+            <input
+              type="text"
+              name="_website"
+              id="honeypotField"
+              tabindex="-1"
+              autocomplete="off"
+            >
+          </div>
+
+          <div class="submit-row">
+            <button type="submit" class="submit-btn" id="submitBtn">Enter the Studio Archive</button>
+            <p class="privacy-note">Never shared. Reply anytime to leave the list.</p>
+            <p class="form-status-error" id="formStatusError" role="alert" aria-live="assertive"></p>
+          </div>
+        </form>
+      </div>
+
+      <!-- Confirmation State -->
+      <div class="modal-view is-hidden" id="confirmationView" aria-live="polite">
+        <p class="confirm-overline">Studio Archive — Entry Confirmed</p>
+        <h2 class="modal-title" id="confirmTitle">Welcome to the Room</h2>
+        <p class="confirm-copy" id="confirmMessage">
+          Thank you for writing. Your private working notes and details for upcoming studio sessions are on their way to your inbox.
+        </p>
+
+        <blockquote class="note-excerpt">
+          <p class="note-excerpt-label">From Note No. 01</p>
+          <p class="note-excerpt-quote">&ldquo;Before the camera rolls, check whether you are bracing for a reaction or waiting to be surprised.&rdquo;</p>
+        </blockquote>
+
+        <p class="confirm-meta" id="confirmSummary"></p>
+
+        <div class="confirm-actions">
+          <button type="button" class="cta-link" id="returnLetterBtn">
+            <span>Return to the Letter</span>
+          </button>
+          <button type="button" class="outline-toggle" id="resetEntryBtn">
+            <span>Update entry</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Zero-backend Google Sheets receiver: paste your deployed Apps Script Web App URL here.
+      // Set deployment access to "Anyone" and return JSON: { ok: true }.
+      const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec';
+      const ENTRY_STORAGE_KEY = 'studio_archive_entry_v6';
+
+      const pageShell = document.getElementById('pageShell');
+      const progressBar = document.getElementById('progressBar');
+      const outlineToggleBtn = document.getElementById('outlineToggleBtn');
+      const studioOutline = document.getElementById('studioOutline');
+
+      const modal = document.getElementById('kycModal');
+      const modalSheet = modal.querySelector('.modal-sheet');
+      const openBtn = document.getElementById('openRoomBtn');
+      const openRoomLabel = document.getElementById('openRoomLabel');
+      const closeBtn = document.getElementById('closeModalBtn');
+      const returnBtn = document.getElementById('returnLetterBtn');
+      const resetEntryBtn = document.getElementById('resetEntryBtn');
+      const formView = document.getElementById('formView');
+      const confirmationView = document.getElementById('confirmationView');
+      const form = document.getElementById('kycForm');
+      const submitBtn = document.getElementById('submitBtn');
+      const formStatusError = document.getElementById('formStatusError');
+      const honeypotField = document.getElementById('honeypotField');
+
+      const fullNameInput = document.getElementById('fullName');
+      const emailInput = document.getElementById('emailAddress');
+      const cityInput = document.getElementById('cityBase');
+      const journeySelect = document.getElementById('journeyStage');
+      const favoriteSceneInput = document.getElementById('favoriteScene');
+
+      const confirmMessage = document.getElementById('confirmMessage');
+      const confirmSummary = document.getElementById('confirmSummary');
+
+      let lastFocusedElement = null;
+      let isSubmitted = false;
+      let isSubmitting = false;
+      let scrollTicking = false;
+
+      const fields = [
+        {
+          el: fullNameInput,
+          errEl: document.getElementById('fullNameError'),
+          validate: (v) => v.trim().length >= 2 ? '' : 'Please enter your full name.'
+        },
+        {
+          el: cityInput,
+          errEl: document.getElementById('cityBaseError'),
+          validate: (v) => v.trim().length >= 2 ? '' : 'Please share your city or base.'
+        },
+        {
+          el: emailInput,
+          errEl: document.getElementById('emailAddressError'),
+          validate: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())
+            ? ''
+            : 'Please enter a valid email address.'
+        },
+        {
+          el: journeySelect,
+          errEl: document.getElementById('journeyStageError'),
+          validate: (v) => v ? '' : 'Please select where you are in your journey.'
+        }
+      ];
+
+      function isPreviewEnvironment() {
+        const { protocol, hostname } = window.location;
+        if (['file:', 'about:', 'blob:', 'data:'].includes(protocol)) return true;
+        if (!hostname || hostname === 'localhost' || hostname === '127.0.0.1' || hostname.endsWith('.local')) {
+          return true;
+        }
+        return false;
+      }
+
+      /* Subtle Scroll Reading Progress */
+      function updateReadingProgress() {
+        scrollTicking = false;
+        const doc = document.documentElement;
+        const scrollable = doc.scrollHeight - window.innerHeight;
+        if (scrollable <= 20) {
+          progressBar.style.transform = 'scaleX(0)';
+          return;
+        }
+        const ratio = Math.min(1, Math.max(0, window.scrollY / scrollable));
+        progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      }
+
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.addEventListener('scroll', () => {
+          if (!scrollTicking) {
+            scrollTicking = true;
+            requestAnimationFrame(updateReadingProgress);
+          }
+        }, { passive: true });
+        window.addEventListener('resize', updateReadingProgress, { passive: true });
+        updateReadingProgress();
+      }
+
+      /* Inline Studio Outline Disclosure + accurate progress sync after transition */
+      outlineToggleBtn.addEventListener('click', () => {
+        const nextOpen = outlineToggleBtn.getAttribute('aria-expanded') !== 'true';
+        outlineToggleBtn.setAttribute('aria-expanded', String(nextOpen));
+        studioOutline.classList.toggle('is-open', nextOpen);
+        studioOutline.setAttribute('aria-hidden', String(!nextOpen));
+        outlineToggleBtn.querySelector('span').textContent = nextOpen
+          ? 'Hide studio outline'
+          : 'Read the studio outline';
+        requestAnimationFrame(updateReadingProgress);
+      });
+
+      studioOutline.addEventListener('transitionend', (event) => {
+        if (event.propertyName === 'grid-template-rows') {
+          updateReadingProgress();
+        }
+      });
+
+      /* Persistent Entry Helpers */
+      function saveEntryLocally(payload) {
+        try {
+          localStorage.setItem(ENTRY_STORAGE_KEY, JSON.stringify({
+            fullName: payload.fullName,
+            email: payload.email,
+            city: payload.city,
+            journey: payload.journey,
+            favoriteScene: payload.favoriteScene || ''
+          }));
+        } catch (_) {
+          // Ignore storage errors in restricted environments
+        }
+      }
+
+      function readStoredEntry() {
+        try {
+          const raw = localStorage.getItem(ENTRY_STORAGE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.fullName && parsed.email && parsed.city && parsed.journey) {
+            return parsed;
+          }
+        } catch (_) {
+          // Ignore malformed or blocked storage
+        }
+        return null;
+      }
+
+      function clearStoredEntry() {
+        try {
+          localStorage.removeItem(ENTRY_STORAGE_KEY);
+        } catch (_) {}
+      }
+
+      function populateConfirmationText(payload) {
+        const firstName = payload.fullName.split(/\s+/)[0];
+        confirmMessage.textContent =
+          `Thank you, ${firstName}. Your private working notes and details for upcoming studio sessions are on their way to ${payload.email}.`;
+        confirmSummary.textContent = `${payload.city} · ${payload.journey}`;
+        openRoomLabel.textContent = 'Entry Recorded — View Note';
+      }
+
+      function hydrateSavedEntry() {
+        const saved = readStoredEntry();
+        if (!saved) return;
+        isSubmitted = true;
+        populateConfirmationText(saved);
+        formView.classList.add('is-hidden');
+        confirmationView.classList.remove('is-hidden');
+      }
+
+      function getFocusableElements() {
+        const selector = 'button:not([disabled]), input:not([disabled]):not([tabindex="-1"]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+        return Array.from(modalSheet.querySelectorAll(selector)).filter((el) => {
+          return el.offsetParent !== null;
+        });
+      }
+
+      function setBackgroundInert(inertState) {
+        if ('inert' in pageShell) {
+          pageShell.inert = inertState;
+        }
+        if (inertState) {
+          pageShell.setAttribute('aria-hidden', 'true');
+        } else {
+          pageShell.removeAttribute('aria-hidden');
+        }
+      }
+
+      function lockBodyScroll() {
+        const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+        if (scrollbarWidth > 0) {
+          document.body.style.paddingRight = scrollbarWidth + 'px';
+        }
+        document.body.classList.add('modal-open');
+      }
+
+      function unlockBodyScroll() {
+        document.body.classList.remove('modal-open');
+        document.body.style.paddingRight = '';
+      }
+
+      function clearValidationErrors() {
+        fields.forEach((fieldObj) => {
+          fieldObj.el.classList.remove('is-invalid');
+          fieldObj.el.removeAttribute('aria-invalid');
+          fieldObj.errEl.textContent = '';
+        });
+        formStatusError.textContent = '';
+      }
+
+      function openModal() {
+        lastFocusedElement = document.activeElement;
+        lockBodyScroll();
+        setBackgroundInert(true);
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+
+        if (isSubmitted) {
+          modal.setAttribute('aria-labelledby', 'confirmTitle');
+          modal.removeAttribute('aria-describedby');
+          window.setTimeout(() => returnBtn.focus(), 80);
+        } else {
+          modal.setAttribute('aria-labelledby', 'modalTitle');
+          modal.setAttribute('aria-describedby', 'modalSubtext');
+          window.setTimeout(() => fullNameInput.focus(), 80);
+        }
+      }
+
+      function closeModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        setBackgroundInert(false);
+        unlockBodyScroll();
+        if (!isSubmitted) {
+          clearValidationErrors();
+        }
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+          lastFocusedElement.focus();
+        }
+      }
+
+      function switchModalView(fromView, toView, ariaTitleId, removeDesc, focusTarget) {
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const applyAria = () => {
+          modal.setAttribute('aria-labelledby', ariaTitleId);
+          if (removeDesc) {
+            modal.removeAttribute('aria-describedby');
+          } else {
+            modal.setAttribute('aria-describedby', 'modalSubtext');
+          }
+        };
+
+        if (prefersReduced) {
+          fromView.classList.add('is-hidden');
+          toView.classList.remove('is-hidden');
+          applyAria();
+          focusTarget.focus();
+          return;
+        }
+
+        fromView.classList.add('is-fading-out');
+        window.setTimeout(() => {
+          fromView.classList.add('is-hidden');
+          fromView.classList.remove('is-fading-out');
+          toView.classList.remove('is-hidden');
+          toView.classList.add('is-fading-out');
+          applyAria();
+
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              toView.classList.remove('is-fading-out');
+              focusTarget.focus();
+            });
+          });
+        }, 220);
+      }
+
+      function setFieldValidity(fieldObj, showError) {
+        const message = fieldObj.validate(fieldObj.el.value);
+        if (showError && message) {
+          fieldObj.el.classList.add('is-invalid');
+          fieldObj.el.setAttribute('aria-invalid', 'true');
+          fieldObj.errEl.textContent = message;
+          return false;
+        }
+        fieldObj.el.classList.remove('is-invalid');
+        fieldObj.el.removeAttribute('aria-invalid');
+        fieldObj.errEl.textContent = '';
+        return !message;
+      }
+
+      fields.forEach((fieldObj) => {
+        const eventType = fieldObj.el.tagName === 'SELECT' ? 'change' : 'input';
+        fieldObj.el.addEventListener(eventType, () => {
+          if (fieldObj.el.tagName === 'SELECT') {
+            fieldObj.el.classList.toggle('is-placeholder', !fieldObj.el.value);
+          }
+          if (fieldObj.el.classList.contains('is-invalid')) {
+            setFieldValidity(fieldObj, true);
+          }
+        });
+      });
+
+      async function submitToGoogleSheets(payload) {
+        const isConfigured = APPS_SCRIPT_URL && !APPS_SCRIPT_URL.includes('YOUR_SCRIPT_ID');
+        if (!isConfigured) {
+          if (isPreviewEnvironment()) {
+            console.info('Studio Archive preview mode: set APPS_SCRIPT_URL in index-v6.html to persist entries to Google Sheets.');
+            return { persisted: false };
+          }
+          // Fail loudly on a live domain instead of silently recording fake entries
+          throw new Error('Archive endpoint is not configured');
+        }
+
+        const controller = new AbortController();
+        const timeoutId = window.setTimeout(() => controller.abort(), 12000);
+
+        try {
+          // URLSearchParams sends application/x-www-form-urlencoded (CORS simple request, no OPTIONS preflight).
+          const body = new URLSearchParams({
+            fullName: payload.fullName,
+            email: payload.email,
+            city: payload.city,
+            journey: payload.journey,
+            favoriteScene: payload.favoriteScene || '',
+            submittedAt: new Date().toISOString(),
+            source: window.location.href
+          });
+
+          const response = await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            body,
+            signal: controller.signal
+          });
+
+          if (!response.ok) {
+            throw new Error('HTTP ' + response.status);
+          }
+
+          // Reject HTML auth/error pages that Google Apps Script can return with HTTP 200.
+          const contentType = (response.headers.get('content-type') || '').toLowerCase();
+          if (!contentType.includes('application/json')) {
+            throw new Error('Unexpected non-JSON response');
+          }
+
+          const result = await response.json();
+          if (!result || result.ok !== true) {
+            throw new Error((result && result.error) || 'Submission rejected');
+          }
+          return { persisted: true };
+        } finally {
+          window.clearTimeout(timeoutId);
+        }
+      }
+
+      function showConfirmationState(payload, persist = true) {
+        document.dispatchEvent(new CustomEvent('studioArchive:submitted', { detail: payload }));
+        populateConfirmationText(payload);
+        isSubmitted = true;
+        if (persist) {
+          saveEntryLocally(payload);
+        }
+        switchModalView(formView, confirmationView, 'confirmTitle', true, returnBtn);
+      }
+
+      resetEntryBtn.addEventListener('click', () => {
+        const saved = readStoredEntry();
+        if (saved) {
+          fullNameInput.value = saved.fullName || '';
+          emailInput.value = saved.email || '';
+          cityInput.value = saved.city || '';
+          journeySelect.value = saved.journey || '';
+          journeySelect.classList.toggle('is-placeholder', !journeySelect.value);
+          favoriteSceneInput.value = saved.favoriteScene || '';
+        }
+        clearValidationErrors();
+        isSubmitted = false;
+        clearStoredEntry();
+        openRoomLabel.textContent = 'Step Inside the Room';
+        switchModalView(confirmationView, formView, 'modalTitle', false, fullNameInput);
+      });
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (isSubmitting) return;
+
+        formStatusError.textContent = '';
+
+        let firstInvalid = null;
+        fields.forEach((fieldObj) => {
+          const valid = setFieldValidity(fieldObj, true);
+          if (!valid && !firstInvalid) {
+            firstInvalid = fieldObj.el;
+          }
+        });
+
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return;
+        }
+
+        const payload = {
+          fullName: fullNameInput.value.trim(),
+          email: emailInput.value.trim(),
+          city: cityInput.value.trim(),
+          journey: journeySelect.value,
+          favoriteScene: favoriteSceneInput.value.trim()
+        };
+
+        if (honeypotField && honeypotField.value.trim() !== '') {
+          showConfirmationState(payload, false);
+          return;
+        }
+
+        isSubmitting = true;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Recording Entry…';
+
+        try {
+          const res = await submitToGoogleSheets(payload);
+          showConfirmationState(payload, res ? res.persisted : true);
+        } catch (err) {
+          formStatusError.textContent =
+            'We could not reach the studio archive just now. Please verify your connection and try again.';
+        } finally {
+          isSubmitting = false;
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Enter the Studio Archive';
+        }
+      });
+
+      openBtn.addEventListener('click', openModal);
+      closeBtn.addEventListener('click', closeModal);
+      returnBtn.addEventListener('click', closeModal);
+
+      modal.addEventListener('click', (event) => {
+        if (event.target === modal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (!modal.classList.contains('is-open')) {
+          return;
+        }
+
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          closeModal();
+          return;
+        }
+
+        if (event.key === 'Tab') {
+          const focusables = getFocusableElements();
+          if (focusables.length === 0) return;
+
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+
+          if (event.shiftKey) {
+            if (document.activeElement === first || !modalSheet.contains(document.activeElement)) {
+              event.preventDefault();
+              last.focus();
+            }
+          } else {
+            if (document.activeElement === last || !modalSheet.contains(document.activeElement)) {
+              event.preventDefault();
+              first.focus();
+            }
+          }
+        }
+      });
+
+      hydrateSavedEntry();
+    })();
+  </script>
+</body>
+</html>
